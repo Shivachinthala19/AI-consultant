@@ -50,6 +50,11 @@ app.add_middleware(
 )
 
 
+@app.get("/")
+def root() -> dict[str, str]:
+    return {"service": "task1-knowledge-brain", "status": "ok", "docs": "/docs", "health": "/health"}
+
+
 @app.get("/health", response_model=HealthResponse)
 def health() -> HealthResponse:
     stats = db.get_stats()

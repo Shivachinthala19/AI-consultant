@@ -106,6 +106,20 @@ app.add_middleware(
 )
 
 
+@app.get("/")
+async def gateway_root() -> dict[str, Any]:
+    return {
+        "service": "AI Tech Consultant — Unified Backend Gateway",
+        "status": "running",
+        "endpoints": {
+            "gateway_health": "/health",
+            "task1_knowledge_brain": "/task1/health (docs: /task1/docs)",
+            "task2_inbox_agent": "/task2/health",
+            "task3_meeting_to_scope": "/task3/health (docs: /task3/docs)",
+        },
+    }
+
+
 @app.get("/health")
 async def gateway_health() -> dict[str, Any]:
     statuses: dict[str, Any] = {}
@@ -118,6 +132,11 @@ async def gateway_health() -> dict[str, Any]:
                 statuses[name] = {"status": "unreachable", "error": str(exc)}
     all_ok = all(v.get("status") == "ok" for v in statuses.values())
     return {"status": "ok" if all_ok else "degraded", "services": statuses}
+
+
+@app.api_route("/{service}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"])
+async def proxy_service_root(service: str, request: Request) -> Response:
+    return await proxy_service(service, "", request)
 
 
 @app.api_route("/{service}/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"])

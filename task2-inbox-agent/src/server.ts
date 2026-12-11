@@ -28,6 +28,10 @@ export function createApp(deps?: {
   app.use(cors());
   app.use(express.json({ limit: '1mb' }));
 
+  app.get('/', (_req: Request, res: Response) => {
+    res.json({ service: 'task2-inbox-agent', status: 'ok', health: '/health', emails: '/emails' });
+  });
+
   app.get('/health', async (_req: Request, res: Response) => {
     const kbReachable = await kbClient.checkHealth();
     res.json({

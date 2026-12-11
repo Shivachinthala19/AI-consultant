@@ -30,6 +30,11 @@ kb_client = KnowledgeBrainHttpClient()
 orchestrator = MeetingToScopeOrchestrator(kb_client)
 
 
+@app.get("/")
+def root() -> dict[str, str]:
+    return {"service": "task3-meeting-to-scope", "status": "ok", "docs": "/docs", "health": "/health"}
+
+
 @app.get("/health")
 def health() -> dict:
     return {
