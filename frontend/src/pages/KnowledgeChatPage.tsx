@@ -12,6 +12,7 @@ export const KnowledgeChatPage: React.FC = () => {
   const [chat, setChat] = useState<ChatTurn[]>([]);
   const [loading, setLoading] = useState(false);
   const [ingesting, setIngesting] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
   const [ingestionStatus, setIngestionStatus] = useState<any>(null);
@@ -90,12 +91,27 @@ export const KnowledgeChatPage: React.FC = () => {
   const deleteEsc = async (escId: string) => {
     setError('');
     setStatusMsg('');
+    setDeletingId(escId);
     try {
       await api.kbDeleteEscalation(escId);
-      setStatusMsg(`Escalation ${escId} deleted.`);
+      setEscalations((prev) => prev.filter((e) => e.escalation_id !== escId));
+      setChat((prev) => prev.filter((turn) => turn.response?.escalation_id !== escId));
+      setExpertAnswer((prev) => {
+        const next = { ...prev };
+        delete next[escId];
+        return next;
+      });
+      setExpertScope((prev) => {
+        const next = { ...prev };
+        delete next[escId];
+        return next;
+      });
+      setStatusMsg(`Escalation ${escId} deleted from backend and frontend.`);
       await refreshMeta();
     } catch (e: any) {
       setError(e.message);
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -227,9 +243,10 @@ export const KnowledgeChatPage: React.FC = () => {
                       type="button"
                       className="btn btn-danger"
                       style={{ padding: '4px 10px', fontSize: 12 }}
+                      disabled={deletingId === esc.escalation_id}
                       onClick={() => deleteEsc(esc.escalation_id)}
                     >
-                      Delete
+                      {deletingId === esc.escalation_id ? 'Deleting...' : 'Delete'}
                     </button>
                   </div>
                 </div>
