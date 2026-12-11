@@ -1,0 +1,11 @@
+[00:00:15] Consultant (Maya): Thanks for joining today, Jordan. Let's review your goals for the Acme Chamber Business Directory modernization on Brilliant Directories.
+[00:01:05] Client (Jordan): Sure. Right now we manage 800 local businesses in spreadsheets and manual invoices, which takes 12 hours a week. We want a modern searchable member directory.
+[00:02:10] Client (Jordan): Requirement 1: We must connect Stripe payment gateway so businesses can pay for Gold and Silver membership plans online by credit card.
+[00:03:20] Client (Jordan): Requirement 2: We need our custom domain directory.acmechamber.org connected with SSL so members don't see a generic URL.
+[00:04:45] Client (Jordan): Requirement 3: We need to bulk import our existing 800 businesses from a CSV spreadsheet with category tags.
+[00:06:00] Consultant (Maya): Got it. What about CRM or email sync?
+[00:06:35] Client (Jordan): Requirement 4: Whenever a new Gold member signs up, we want an automated two-way sync with our HubSpot CRM via webhooks or custom API integration.
+[00:08:10] Consultant (Maya): Any timeline or security constraints?
+[00:08:40] Client (Jordan): We are targeting a soft launch in 6 weeks, and all member signup forms must include Google reCAPTCHA spam protection (Requirement 5).
+[00:09:30] Consultant (Maya): One open question: do you already have clean CSV columns for Geocoding/addresses, and who on your team will provide Stripe live keys and DNS access?
+[00:10:05] Client (Jordan): Our ops lead will handle DNS and Stripe keys, though our CSV addresses are partially missing zip codes—we'll confirm next week.

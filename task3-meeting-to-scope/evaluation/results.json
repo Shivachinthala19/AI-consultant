@@ -1,0 +1,22 @@
+{
+  "summary": {
+    "kb_connected_5_agent": {
+      "cases": 20,
+      "passed": 20,
+      "pass_rate": 1.0,
+      "native_features_detected": 3,
+      "likely_hours_baseline": 74.0,
+      "likely_hours_followup": 62.0,
+      "latency_ms": 5.71
+    },
+    "kb_unavailable_ablation": {
+      "cases": 20,
+      "passed": 20,
+      "pass_rate": 1.0,
+      "native_features_detected": 0,
+      "likely_hours_baseline": 43.0,
+      "likely_hours_followup": 34.0,
+      "latency_ms": 3.25
+    }
+  }
+}

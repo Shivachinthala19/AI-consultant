@@ -1,0 +1,630 @@
+{
+  "summary": {
+    "semantic": {
+      "cases": 22,
+      "accuracy": 0.5909,
+      "citation_accuracy": 0.4375,
+      "unsafe_hallucinations": 0,
+      "avg_latency_ms": 44.14,
+      "model_used": "local-hybrid-rag (mock-llm)"
+    },
+    "keyword": {
+      "cases": 22,
+      "accuracy": 0.9545,
+      "citation_accuracy": 0.9375,
+      "unsafe_hallucinations": 0,
+      "avg_latency_ms": 30.23,
+      "model_used": "local-hybrid-rag (mock-llm)"
+    },
+    "hybrid": {
+      "cases": 22,
+      "accuracy": 0.9545,
+      "citation_accuracy": 0.9375,
+      "unsafe_hallucinations": 0,
+      "avg_latency_ms": 48.15,
+      "model_used": "local-hybrid-rag (mock-llm)"
+    }
+  },
+  "details": {
+    "semantic": [
+      {
+        "id": "t1_01",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 27.82
+      },
+      {
+        "id": "t1_02",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 56.2
+      },
+      {
+        "id": "t1_03",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 25.79
+      },
+      {
+        "id": "t1_04",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 30.78
+      },
+      {
+        "id": "t1_05",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 26.41
+      },
+      {
+        "id": "t1_06",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 45.13
+      },
+      {
+        "id": "t1_07",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 56.96
+      },
+      {
+        "id": "t1_08",
+        "kind": "table",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 29.78
+      },
+      {
+        "id": "t1_09",
+        "kind": "screenshot",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 51.93
+      },
+      {
+        "id": "t1_10",
+        "kind": "screenshot",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 49.44
+      },
+      {
+        "id": "t1_11",
+        "kind": "multi_article",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 28.83
+      },
+      {
+        "id": "t1_12",
+        "kind": "multi_article",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 43.45
+      },
+      {
+        "id": "t1_13",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 58.61
+      },
+      {
+        "id": "t1_14",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 55.83
+      },
+      {
+        "id": "t1_15",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 53.13
+      },
+      {
+        "id": "t1_16",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 63.44
+      },
+      {
+        "id": "t1_17",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 48.03
+      },
+      {
+        "id": "t1_18",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 47.65
+      },
+      {
+        "id": "t1_19",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 49.78
+      },
+      {
+        "id": "t1_20",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 46.47
+      },
+      {
+        "id": "t1_21",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 48.2
+      },
+      {
+        "id": "t1_22",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 27.34
+      }
+    ],
+    "keyword": [
+      {
+        "id": "t1_01",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 34.42
+      },
+      {
+        "id": "t1_02",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 24.63
+      },
+      {
+        "id": "t1_03",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 20.06
+      },
+      {
+        "id": "t1_04",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 18.9
+      },
+      {
+        "id": "t1_05",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 21.13
+      },
+      {
+        "id": "t1_06",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 19.74
+      },
+      {
+        "id": "t1_07",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 29.53
+      },
+      {
+        "id": "t1_08",
+        "kind": "table",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 29.26
+      },
+      {
+        "id": "t1_09",
+        "kind": "screenshot",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 19.95
+      },
+      {
+        "id": "t1_10",
+        "kind": "screenshot",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 27.03
+      },
+      {
+        "id": "t1_11",
+        "kind": "multi_article",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 20.41
+      },
+      {
+        "id": "t1_12",
+        "kind": "multi_article",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 21.18
+      },
+      {
+        "id": "t1_13",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 23.24
+      },
+      {
+        "id": "t1_14",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 47.14
+      },
+      {
+        "id": "t1_15",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 46.62
+      },
+      {
+        "id": "t1_16",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 45.16
+      },
+      {
+        "id": "t1_17",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 40.07
+      },
+      {
+        "id": "t1_18",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 41.6
+      },
+      {
+        "id": "t1_19",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 45.53
+      },
+      {
+        "id": "t1_20",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 41.01
+      },
+      {
+        "id": "t1_21",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 24.89
+      },
+      {
+        "id": "t1_22",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 23.57
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "t1_01",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 42.96
+      },
+      {
+        "id": "t1_02",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 42.69
+      },
+      {
+        "id": "t1_03",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 42.11
+      },
+      {
+        "id": "t1_04",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 40.24
+      },
+      {
+        "id": "t1_05",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 38.08
+      },
+      {
+        "id": "t1_06",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 36.0
+      },
+      {
+        "id": "t1_07",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 35.21
+      },
+      {
+        "id": "t1_08",
+        "kind": "table",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 38.83
+      },
+      {
+        "id": "t1_09",
+        "kind": "screenshot",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 51.76
+      },
+      {
+        "id": "t1_10",
+        "kind": "screenshot",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 52.87
+      },
+      {
+        "id": "t1_11",
+        "kind": "multi_article",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 39.38
+      },
+      {
+        "id": "t1_12",
+        "kind": "multi_article",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 39.03
+      },
+      {
+        "id": "t1_13",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 40.3
+      },
+      {
+        "id": "t1_14",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": false,
+        "latency_ms": 66.61
+      },
+      {
+        "id": "t1_15",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 65.76
+      },
+      {
+        "id": "t1_16",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 60.45
+      },
+      {
+        "id": "t1_17",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 66.5
+      },
+      {
+        "id": "t1_18",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 61.84
+      },
+      {
+        "id": "t1_19",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 59.58
+      },
+      {
+        "id": "t1_20",
+        "kind": "unsupported",
+        "expected_status": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 57.47
+      },
+      {
+        "id": "t1_21",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 39.99
+      },
+      {
+        "id": "t1_22",
+        "kind": "supported",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "cite_ok": true,
+        "passed": true,
+        "latency_ms": 41.72
+      }
+    ]
+  }
+}

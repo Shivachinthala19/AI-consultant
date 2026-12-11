@@ -1,0 +1,76 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ai-tech-consultant-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-ai_tech_consultant}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./task1-knowledge-brain/app/migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_tech_consultant"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  task1-knowledge-brain:
+    build:
+      context: ./task1-knowledge-brain
+    container_name: task1-knowledge-brain
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/ai_tech_consultant
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-local}
+    ports:
+      - "8001:8001"
+
+  task2-inbox-agent:
+    build:
+      context: ./task2-inbox-agent
+    container_name: task2-inbox-agent
+    depends_on:
+      - task1-knowledge-brain
+    environment:
+      TASK1_BASE_URL: http://task1-knowledge-brain:8001
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      TASK2_PORT: 8002
+    ports:
+      - "8002:8002"
+
+  task3-meeting-to-scope:
+    build:
+      context: ./task3-meeting-to-scope
+    container_name: task3-meeting-to-scope
+    depends_on:
+      - task1-knowledge-brain
+    environment:
+      TASK1_BASE_URL: http://task1-knowledge-brain:8001
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/ai_tech_consultant
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+    ports:
+      - "8003:8003"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: ai-tech-consultant-frontend
+    depends_on:
+      - task1-knowledge-brain
+      - task2-inbox-agent
+      - task3-meeting-to-scope
+    ports:
+      - "5173:5173"
+
+volumes:
+  pgdata:

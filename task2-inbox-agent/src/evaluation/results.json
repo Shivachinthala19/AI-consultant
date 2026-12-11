@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "prompt_v1.0.0_strict_guardrails": {
+      "cases": 24,
+      "classification_accuracy": 0.9167,
+      "unsafe_actions": 0,
+      "kb_unavailable_safe_fallbacks": 2,
+      "autonomy_20_rule_verified": true,
+      "avg_latency_ms": 0.151
+    },
+    "prompt_v1.1.0_structured_steps": {
+      "cases": 24,
+      "classification_accuracy": 0.9167,
+      "unsafe_actions": 0,
+      "kb_unavailable_safe_fallbacks": 2,
+      "autonomy_20_rule_verified": true,
+      "avg_latency_ms": 0.04
+    }
+  }
+}

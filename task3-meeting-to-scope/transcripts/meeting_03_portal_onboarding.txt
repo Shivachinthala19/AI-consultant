@@ -1,0 +1,7 @@
+[00:00:10] Consultant (Liam): Hi Dr. Patel, let's capture the onboarding requirements for the Regional Clinician Referral Directory.
+[00:00:55] Client (Dr. Patel): Our current PDF referral booklet is outdated every quarter and clinics cannot update their own specialties or insurance plans.
+[00:01:50] Client (Dr. Patel): Requirement 1: Clinics must be able to manage profiles and display a Verified Clinician badge once approved by our admin team.
+[00:02:55] Client (Dr. Patel): Requirement 2: Patients need location-based search by zip code and radius with Google Maps autocomplete.
+[00:04:10] Client (Dr. Patel): Requirement 3: We want automated state medical license verification via an external REST API before any clinic profile goes live.
+[00:05:20] Consultant (Liam): Have you selected the state licensing API provider yet, and what happens if a license check is temporarily down?
+[00:06:00] Client (Dr. Patel): Not yet—we're deciding between two vendors, and we haven't decided fallback behavior. Also we need to launch within 8 weeks, and HIPAA patient medical records must NEVER be stored on the directory.

@@ -1,0 +1,33 @@
+# Secrets & local environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+**/node_modules/
+.venv/
+venv/
+
+# Python caches & artifacts
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+**/.pytest_cache/
+
+# Build outputs
+dist/
+**/dist/
+build/
+*.tsbuildinfo
+
+# Local SQLite databases, downloaded images, and runtime JSON state
+**/data/*.db
+**/data/*.db-journal
+**/data/images/
+**/data/*_state.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db

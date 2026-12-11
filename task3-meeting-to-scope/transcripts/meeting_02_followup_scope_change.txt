@@ -1,0 +1,9 @@
+[00:00:12] Consultant (Maya): Welcome back Jordan. Following up on the approved baseline Scope of Work for Acme Chamber Directory, what updates do you have?
+[00:01:00] Client (Jordan): Thanks Maya. A few important changes from our board meeting yesterday.
+[00:01:35] Client (Jordan): First, MODIFIED REQUIREMENT: For Stripe payment gateway and membership plans, we now need multi-currency billing in both USD and CAD instead of USD only.
+[00:02:40] Client (Jordan): Second, REMOVED REQUIREMENT: Please remove the HubSpot two-way CRM sync completely from this phase—our marketing team decided not to renew HubSpot.
+[00:03:50] Client (Jordan): Third, ADDED REQUIREMENT: We need a custom public Events & Coupons submission calendar where Gold members can post local chamber events.
+[00:05:10] Client (Jordan): Fourth, ADDED REQUIREMENT: Please add single sign-on (SAML Okta SSO) for our corporate enterprise sponsors.
+[00:06:20] Client (Jordan): Also—OUT OF SCOPE REQUEST: Can you include building a native iOS and Android mobile app in the same budget and phase?
+[00:07:05] Consultant (Maya): Building native iOS/Android mobile apps is outside a standard Brilliant Directories web engagement and would be an out-of-scope separate project.
+[00:07:45] Client (Jordan): Understood, keep native mobile apps out of scope. However, CHANGED DELIVERY EXPECTATION: Instead of a 6-week soft launch, our annual summit moved up, so we now need launch in 4 weeks!
