@@ -1,15 +1,11 @@
 services:
   - type: web
-    name: ai-tech-consultant-task1
-    runtime: python
-    rootDir: task1-knowledge-brain
+    name: ai-tech-consultant-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
     plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.7
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: LLM_PROVIDER
@@ -18,43 +14,7 @@ services:
         value: local
       - key: DATABASE_URL
         value: sqlite:///./data/ai_tech_consultant.db
-
-  - type: web
-    name: ai-tech-consultant-task2
-    runtime: node
-    rootDir: task2-inbox-agent
-    plan: free
-    buildCommand: npm install --include=dev && npm run build
-    startCommand: npm start
-    healthCheckPath: /health
-    envVars:
-      - key: NODE_VERSION
-        value: 22.12.0
-      - key: ANTHROPIC_API_KEY
-        sync: false
-      - key: LLM_PROVIDER
-        value: mock
       - key: EMAIL_DELIVERY_MODE
         value: simulated
-      - key: TASK1_BASE_URL
-        sync: false
-
-  - type: web
-    name: ai-tech-consultant-task3
-    runtime: python
-    rootDir: task3-meeting-to-scope
-    plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /health
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.7
-      - key: ANTHROPIC_API_KEY
-        sync: false
-      - key: LLM_PROVIDER
-        value: mock
       - key: DEFAULT_HOURLY_RATE_USD
         value: 125
-      - key: TASK1_BASE_URL
-        sync: false

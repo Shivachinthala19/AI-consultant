@@ -1,6 +1,7 @@
-const TASK1_URL = (import.meta.env.VITE_TASK1_URL || 'http://localhost:8001').replace(/\/$/, '');
-const TASK2_URL = (import.meta.env.VITE_TASK2_URL || 'http://localhost:8002').replace(/\/$/, '');
-const TASK3_URL = (import.meta.env.VITE_TASK3_URL || 'http://localhost:8003').replace(/\/$/, '');
+const GATEWAY_URL = (import.meta.env.VITE_API_GATEWAY_URL || '').replace(/\/$/, '');
+const TASK1_URL = (import.meta.env.VITE_TASK1_URL || (GATEWAY_URL ? `${GATEWAY_URL}/task1` : 'http://127.0.0.1:8001')).replace(/\/$/, '');
+const TASK2_URL = (import.meta.env.VITE_TASK2_URL || (GATEWAY_URL ? `${GATEWAY_URL}/task2` : 'http://127.0.0.1:8002')).replace(/\/$/, '');
+const TASK3_URL = (import.meta.env.VITE_TASK3_URL || (GATEWAY_URL ? `${GATEWAY_URL}/task3` : 'http://127.0.0.1:8003')).replace(/\/$/, '');
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
