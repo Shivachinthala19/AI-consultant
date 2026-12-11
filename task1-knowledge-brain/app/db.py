@@ -570,6 +570,15 @@ class Database:
                 )
             return results
 
+    def delete_escalation(self, escalation_id: str) -> None:
+        p = self._ph()
+        with self.connection() as conn:
+            cur = self._execute(conn, f"SELECT id FROM escalations WHERE id = {p}", (escalation_id,))
+            if not cur.fetchone():
+                raise KeyError(f"Escalation {escalation_id} not found")
+            self._execute(conn, f"DELETE FROM expert_answers WHERE escalation_id = {p}", (escalation_id,))
+            self._execute(conn, f"DELETE FROM escalations WHERE id = {p}", (escalation_id,))
+
     def get_stats(self) -> dict[str, int]:
         active_flag = 1 if self.backend == "sqlite" else True
         p = self._ph()

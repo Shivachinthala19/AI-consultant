@@ -35,6 +35,10 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
+  kbDeleteEscalation: (id: string) =>
+    requestJson<any>(`${TASK1_URL}/escalations/${id}`, {
+      method: 'DELETE',
+    }),
 
   // Task 2: Inbox Agent
   inboxHealth: () => requestJson<any>(`${TASK2_URL}/health`),

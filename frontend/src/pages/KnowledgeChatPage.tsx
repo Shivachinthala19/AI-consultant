@@ -87,6 +87,18 @@ export const KnowledgeChatPage: React.FC = () => {
     }
   };
 
+  const deleteEsc = async (escId: string) => {
+    setError('');
+    setStatusMsg('');
+    try {
+      await api.kbDeleteEscalation(escId);
+      setStatusMsg(`Escalation ${escId} deleted.`);
+      await refreshMeta();
+    } catch (e: any) {
+      setError(e.message);
+    }
+  };
+
   return (
     <div>
       {error && <div className="alert alert-err">{error}</div>}
@@ -209,7 +221,17 @@ export const KnowledgeChatPage: React.FC = () => {
               <div key={esc.escalation_id} className="card" style={{ background: 'var(--panel-2)' }}>
                 <div className="space-between">
                   <strong>{esc.escalation_id}</strong>
-                  <span className={`badge ${esc.status === 'resolved' ? 'badge-ok' : 'badge-err'}`}>{esc.status}</span>
+                  <div className="row">
+                    <span className={`badge ${esc.status === 'resolved' ? 'badge-ok' : 'badge-err'}`}>{esc.status}</span>
+                    <button
+                      type="button"
+                      className="btn btn-danger"
+                      style={{ padding: '4px 10px', fontSize: 12 }}
+                      onClick={() => deleteEsc(esc.escalation_id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </div>
                 <p style={{ margin: '6px 0' }}>{esc.question}</p>
                 <div className="muted">Reason: {esc.reason} (from {esc.caller_service})</div>

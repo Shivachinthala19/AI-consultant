@@ -251,3 +251,9 @@ def test_fastapi_endpoints_smoke(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     esc_list = client.get("/escalations")
     assert esc_list.status_code == 200
     assert len(esc_list.json()) == 1
+
+    del_res = client.delete(f"/escalations/{body['escalation_id']}")
+    assert del_res.status_code == 200
+    assert del_res.json()["deleted"] is True
+    assert len(client.get("/escalations").json()) == 0
+    assert client.delete("/escalations/esc_missing").status_code == 404

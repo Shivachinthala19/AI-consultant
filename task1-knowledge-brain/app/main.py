@@ -132,3 +132,12 @@ def resolve_escalation(escalation_id: str, payload: ResolveEscalationRequest) ->
         return ResolveEscalationResponse(**resolved)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.delete("/escalations/{escalation_id}")
+def delete_escalation(escalation_id: str) -> dict[str, Any]:
+    try:
+        db.delete_escalation(escalation_id)
+        return {"deleted": True, "escalation_id": escalation_id}
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
